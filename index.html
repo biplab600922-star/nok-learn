@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOK Learn - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231a73e8'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #64b5f6;
+            --background-dark: #0f0f0f;
+            --background-light: #181818;
+            --surface-color: #272727;
+            --text-primary: #f1f1f1;
+            --text-secondary: #aaa;
+            --accent-color: #ff5722;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            height: 56px;
+            background-color: var(--background-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--surface-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .logo .material-icons {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            flex: 0 1 728px;
+            max-width: 728px;
+            gap: 8px;
+        }
+
+        .search-container {
+            display: flex;
+            flex: 1;
+            height: 40px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0 16px;
+            background-color: var(--background-light);
+            border: 1px solid var(--surface-color);
+            border-radius: 20px 0 0 20px;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .search-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--surface-color);
+            border-radius: 0 20px 20px 0;
+            color: var(--text-primary);
+        }
+
+        .voice-search {
+            background-color: var(--background-light);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            transition: background-color 0.2s;
+        }
+
+        .icon-button:hover {
+            background-color: var(--surface-color);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            margin-left: 8px;
+        }
+
+        /* Three-dot menu */
+        .three-dot-menu {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--background-light);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            width: 200px;
+            padding: 8px 0;
+            z-index: 1000;
+            display: none;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            gap: 16px;
+            color: var(--text-primary);
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--surface-color);
+        }
+
+        .dropdown-item .material-icons {
+            font-size: 20px;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 240px;
+            background-color: var(--background-dark);
+            overflow-y: auto;
+            transition: width 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .sidebar.collapsed {
+            width: 72px;
+        }
+
+        .sidebar-nav {
+            padding: 12px 0;
+        }
+
+        .nav-section {
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--surface-color);
+            margin-bottom: 12px;
+        }
+
+        .nav-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 8px 24px;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            gap: 24px;
+            color: var(--text-primary);
+            transition: background-color 0.2s;
+            border-radius: 10px;
+            margin: 0 8px;
+        }
+
+        .nav-item:hover {
+            background-color: var(--surface-color);
+        }
+
+        .nav-item.active {
+            background-color: var(--surface-color);
+            font-weight: 500;
+        }
+
+        .nav-item .material-icons {
+            font-size: 20px;
+        }
+
+        .nav-text {
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed .nav-text,
+        .sidebar.collapsed .section-title {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-item {
+            justify-content: center;
+            padding: 10px 0;
+            margin: 0 12px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background-color: var(--background-dark);
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .page-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Chip Bar */
+        .chip-bar {
+            margin-bottom: 24px;
+        }
+
+        .chips-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .chips-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+
+        .chip {
+            padding: 8px 12px;
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        .chip:hover {
+            background-color: #3f3f3f;
+        }
+
+        .chip.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .thumbnail-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover .thumbnail {
+            transform: scale(1.05);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .video-info {
+            display: flex;
+            gap: 12px;
+        }
+
+        .channel-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .video-details {
+            flex: 1;
+        }
+
+        .video-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-channel {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .video-meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 4px;
+        }
+
+        /* Class Selection Section */
+        .class-selection {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-radius: 12px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title-large {
+            font-size: 20px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .view-all {
+            color: var(--primary-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .class-card {
+            background-color: var(--surface-color);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .class-card:hover {
+            background-color: #3f3f3f;
+        }
+
+        .class-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .class-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* Coding Programs Section */
+        .coding-programs {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-radius: 12px;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .program-card {
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 16px;
+        }
+
+        .program-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .program-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .program-button {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .program-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Messaging Section */
+        .messaging-section {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .messaging-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .messaging-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .messaging-toggle .material-icons {
+            font-size: 28px;
+        }
+
+        .messaging-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: var(--background-light);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messaging-window.active {
+            display: flex;
+        }
+
+        .messaging-header {
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .messaging-header h3 {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .close-messaging {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .messaging-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .messaging-footer {
+            padding: 15px;
+            border-top: 1px solid var(--surface-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 10px 15px;
+            background-color: var(--surface-color);
+            border: none;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .send-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .class-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-center {
+                flex: 0 1 auto;
+                max-width: none;
+            }
+            
+            .search-container {
+                display: none;
+            }
+            
+            .sidebar {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                height: calc(100vh - 56px);
+                z-index: 99;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+            }
+            
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 12px;
+            }
+            
+            .class-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .program-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            
+            .messaging-window {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .dropdown-menu {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right .icon-button:not(.user-avatar) {
+                display: none;
+            }
+            
+            .class-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .messaging-window {
+                width: 280px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-left">
+            <button id="menu-toggle" class="icon-button">
+                <span class="material-icons">menu</span>
+            </button>
+            <div class="logo">
+                <span class="material-icons">school</span>
+                <span class="logo-text">NOK Learn</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search courses, classes...">
+                <button class="search-button">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+            <button class="icon-button voice-search">
+                <span class="material-icons">mic</span>
+            </button>
+        </div>
+        
+        <div class="header-right">
+            <button class="icon-button">
+                <span class="material-icons">video_call</span>
+            </button>
+            <button class="icon-button">
+                <span class="material-icons">notifications</span>
+            </button>
+            <div class="three-dot-menu">
+                <button class="icon-button" id="three-dot-button">
+                    <span class="material-icons">more_vert</span>
+                </button>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <div class="dropdown-item" id="messages-option">
+                        <span class="material-icons">message</span>
+                        <span>Messages</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="material-icons">settings</span>
+                        <span>Settings</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="material-icons">help</span>
+                        <span>Help & Support</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="material-icons">feedback</span>
+                        <span>Send Feedback</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="material-icons">logout</span>
+                        <span>Sign Out</span>
+                    </div>
+                </div>
+            </div>
+            <div class="user-avatar">
+                <span class="material-icons">account_circle</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <a href="#" class="nav-item active" data-page="home">
+                        <span class="material-icons">home</span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="shorts">
+                        <span class="material-icons">smart_display</span>
+                        <span class="nav-text">Shorts</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="subscriptions">
+                        <span class="material-icons">subscriptions</span>
+                        <span class="nav-text">Subscriptions</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <a href="#" class="nav-item" data-page="library">
+                        <span class="material-icons">video_library</span>
+                        <span class="nav-text">Library</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="history">
+                        <span class="material-icons">history</span>
+                        <span class="nav-text">History</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="section-title">Explore</h3>
+                    <a href="#" class="nav-item" data-page="trending">
+                        <span class="material-icons">local_fire_department</span>
+                        <span class="nav-text">Trending</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="live">
+                        <span class="material-icons">live_tv</span>
+                        <span class="nav-text">Live</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="section-title">Education</h3>
+                    <a href="#" class="nav-item" data-page="class-selection">
+                        <span class="material-icons">school</span>
+                        <span class="nav-text">Class Selection</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="coding-programs">
+                        <span class="material-icons">code</span>
+                        <span class="nav-text">Coding Programs</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page Content -->
+            <div id="home-page" class="page-content active">
+                <!-- Topic/Chip Bar -->
+                <section class="chip-bar">
+                    <div class="chips-container">
+                        <button class="chip active">All</button>
+                        <button class="chip">Music</button>
+                        <button class="chip">Gaming</button>
+                        <button class="chip">Live</button>
+                        <button class="chip">CSS</button>
+                        <button class="chip">Programming</button>
+                        <button class="chip">JavaScript</button>
+                        <button class="chip">React</button>
+                        <button class="chip">Web Development</button>
+                        <button class="chip">Computer Science</button>
+                        <button class="chip">Podcasts</button>
+                        <button class="chip">Cooking</button>
+                    </div>
+                </section>
+
+                <!-- Video Grid -->
+                <section class="video-grid" id="video-grid">
+                    <!-- Video cards will be dynamically inserted here -->
+                </section>
+
+                <!-- Class Selection Section -->
+                <section id="class-selection" class="class-selection">
+                    <div class="section-header">
+                        <h2 class="section-title-large">Select Your Class</h2>
+                        <a href="#" class="view-all" data-page="class-selection">View All</a>
+                    </div>
+                    <div class="class-grid">
+                        <div class="class-card" data-page="class-1">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 1</div>
+                        </div>
+                        <div class="class-card" data-page="class-2">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 2</div>
+                        </div>
+                        <div class="class-card" data-page="class-3">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 3</div>
+                        </div>
+                        <div class="class-card" data-page="class-4">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 4</div>
+                        </div>
+                        <div class="class-card" data-page="class-5">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 5</div>
+                        </div>
+                        <div class="class-card" data-page="class-6">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 6</div>
+                        </div>
+                        <div class="class-card" data-page="class-7">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 7</div>
+                        </div>
+                        <div class="class-card" data-page="class-8">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 8</div>
+                        </div>
+                        <div class="class-card" data-page="class-9">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 9</div>
+                        </div>
+                        <div class="class-card" data-page="class-10">
+                            <div class="class-icon">
+                                <span class="material-icons">school</span>
+                            </div>
+                            <div class="class-name">Class 10</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Coding Programs Section -->
+                <section id="coding-programs" class="coding-programs">
+                    <div class="section-header">
+                        <h2 class="section-title-large">Coding Programs</h2>
+                        <a href="#" class="view-all" data-page="coding-programs">View All</a>
+                    </div>
+                    <div class="program-grid">
+                        <div class="program-card" data-page="web-development">
+                            <img src="https://picsum.photos/320/180?random=13" alt="Web Development" class="program-image">
+                            <div class="program-content">
+                                <h3 class="program-title">Full Stack Web Development</h3>
+                                <p class="program-description">Learn HTML, CSS, JavaScript, React, Node.js and build real-world projects.</p>
+                                <button class="program-button" data-page="web-development">Join Now</button>
+                            </div>
+                        </div>
+                        <div class="program-card" data-page="python-programming">
+                            <img src="https://picsum.photos/320/180?random=14" alt="Python Programming" class="program-image">
+                            <div class="program-content">
+                                <h3 class="program-title">Python Programming</h3>
+                                <p class="program-description">Master Python from basics to advanced concepts with hands-on projects.</p>
+                                <button class="program-button" data-page="python-programming">Join Now</button>
+                            </div>
+                        </div>
+                        <div class="program-card" data-page="data-science">
+                            <img src="https://picsum.photos/320/180?random=15" alt="Data Science" class="program-image">
+                            <div class="program-content">
+                                <h3 class="program-title">Data Science Fundamentals</h3>
+                                <p class="program-description">Learn data analysis, visualization, and machine learning with Python.</p>
+                                <button class="program-button" data-page="data-science">Join Now</button>
+                            </div>
+                        </div>
+                        <div class="program-card" data-page="mobile-development">
+                            <img src="https://picsum.photos/320/180?random=16" alt="Mobile Development" class="program-image">
+                            <div class="program-content">
+                                <h3 class="program-title">Mobile App Development</h3>
+                                <p class="program-description">Build cross-platform mobile apps with React Native and Flutter.</p>
+                                <button class="program-button" data-page="mobile-development">Join Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Other Pages Content -->
+            <div id="shorts-page" class="page-content">
+                <h1 class="page-title">Shorts</h1>
+                <p class="page-description">Watch short educational videos and quick tutorials.</p>
+                <div class="video-grid">
+                    <!-- Shorts videos would go here -->
+                </div>
+            </div>
+
+            <div id="subscriptions-page" class="page-content">
+                <h1 class="page-title">Subscriptions</h1>
+                <p class="page-description">Manage your subscribed channels and courses.</p>
+            </div>
+
+            <div id="library-page" class="page-content">
+                <h1 class="page-title">Library</h1>
+                <p class="page-description">Access your saved courses, playlists, and learning materials.</p>
+            </div>
+
+            <div id="history-page" class="page-content">
+                <h1 class="page-title">History</h1>
+                <p class="page-description">Review your learning history and recently watched videos.</p>
+            </div>
+
+            <div id="trending-page" class="page-content">
+                <h1 class="page-title">Trending</h1>
+                <p class="page-description">Discover popular and trending educational content.</p>
+            </div>
+
+            <div id="live-page" class="page-content">
+                <h1 class="page-title">Live Classes</h1>
+                <p class="page-description">Join live interactive classes and sessions.</p>
+            </div>
+
+            <div id="class-selection-page" class="page-content">
+                <h1 class="page-title">Class Selection</h1>
+                <p class="page-description">Choose your educational level and access class-specific content.</p>
+                <div class="class-grid">
+                    <!-- Class cards would go here -->
+                </div>
+            </div>
+
+            <div id="coding-programs-page" class="page-content">
+                <h1 class="page-title">Coding Programs</h1>
+                <p class="page-description">Explore our comprehensive coding and programming courses.</p>
+                <div class="program-grid">
+                    <!-- Program cards would go here -->
+                </div>
+            </div>
+
+            <!-- Individual Class Pages -->
+            <div id="class-1-page" class="page-content">
+                <h1 class="page-title">Class 1 Learning Materials</h1>
+                <p class="page-description">Access all learning resources for Class 1 students.</p>
+            </div>
+
+            <div id="class-2-page" class="page-content">
+                <h1 class="page-title">Class 2 Learning Materials</h1>
+                <p class="page-description">Access all learning resources for Class 2 students.</p>
+            </div>
+
+            <!-- Individual Program Pages -->
+            <div id="web-development-page" class="page-content">
+                <h1 class="page-title">Full Stack Web Development</h1>
+                <p class="page-description">Complete course on web development technologies and frameworks.</p>
+            </div>
+
+            <div id="python-programming-page" class="page-content">
+                <h1 class="page-title">Python Programming</h1>
+                <p class="page-description">Master Python programming from basics to advanced concepts.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Messaging Section -->
+    <div class="messaging-section">
+        <div class="messaging-toggle" id="messaging-toggle">
+            <span class="material-icons">message</span>
+        </div>
+        <div class="messaging-window" id="messaging-window">
+            <div class="messaging-header">
+                <h3>Messages</h3>
+                <button class="close-messaging" id="close-messaging">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="messaging-body" id="messaging-body">
+                <div class="message received">
+                    Hello! Welcome to NOK Learn. How can I help you today?
+                </div>
+                <div class="message received">
+                    Feel free to ask any questions about our courses or classes.
+                </div>
+            </div>
+            <div class="messaging-footer">
+                <input type="text" class="message-input" id="message-input" placeholder="Type a message...">
+                <button class="send-button" id="send-button">
+                    <span class="material-icons">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample video data
+        const videoData = [
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=1",
+                videoTitle: "Building a Modern Web Application with React and Node.js",
+                channelName: "Web Dev Simplified",
+                views: "245K",
+                uploadTime: "2 days ago",
+                duration: "15:42"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=2",
+                videoTitle: "CSS Grid vs Flexbox - When to Use What",
+                channelName: "CSS Mastery",
+                views: "189K",
+                uploadTime: "1 week ago",
+                duration: "12:18"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=3",
+                videoTitle: "JavaScript ES6+ Features You Need to Know",
+                channelName: "JS Wizards",
+                views: "312K",
+                uploadTime: "3 days ago",
+                duration: "18:33"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=4",
+                videoTitle: "How to Build a YouTube Clone with HTML, CSS & JavaScript",
+                channelName: "Code With Me",
+                views: "156K",
+                uploadTime: "5 days ago",
+                duration: "22:07"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=5",
+                videoTitle: "Mastering CSS Animations - From Beginner to Pro",
+                channelName: "UI/UX Design Pro",
+                views: "98K",
+                uploadTime: "2 weeks ago",
+                duration: "25:41"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=6",
+                videoTitle: "Building a REST API with Node.js and Express",
+                channelName: "Backend Basics",
+                views: "203K",
+                uploadTime: "4 days ago",
+                duration: "19:12"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=7",
+                videoTitle: "Responsive Web Design Principles for 2023",
+                channelName: "Web Design Mastery",
+                views: "178K",
+                uploadTime: "1 week ago",
+                duration: "14:29"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=8",
+                videoTitle: "TypeScript for JavaScript Developers - Complete Guide",
+                channelName: "TypeScript Pro",
+                views: "267K",
+                uploadTime: "3 days ago",
+                duration: "28:45"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=9",
+                videoTitle: "Building a Full-Stack Application with MERN Stack",
+                channelName: "Full Stack Journey",
+                views: "134K",
+                uploadTime: "6 days ago",
+                duration: "32:18"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=10",
+                videoTitle: "Git and GitHub for Beginners - Complete Tutorial",
+                channelName: "Version Control Master",
+                views: "421K",
+                uploadTime: "2 weeks ago",
+                duration: "26:52"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=11",
+                videoTitle: "Advanced CSS Techniques You Probably Don't Know",
+                channelName: "CSS Wizards",
+                views: "198K",
+                uploadTime: "4 days ago",
+                duration: "17:36"
+            },
+            {
+                thumbnailURL: "https://picsum.photos/320/180?random=12",
+                videoTitle: "Building a Portfolio Website from Scratch",
+                channelName: "Web Dev Journey",
+                views: "112K",
+                uploadTime: "1 week ago",
+                duration: "21:14"
+            }
+        ];
+
+        // DOM Elements
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const videoGrid = document.getElementById('video-grid');
+        const navItems = document.querySelectorAll('.nav-item');
+        const chips = document.querySelectorAll('.chip');
+        const pageContents = document.querySelectorAll('.page-content');
+        
+        // Three-dot menu elements
+        const threeDotButton = document.getElementById('three-dot-button');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const messagesOption = document.getElementById('messages-option');
+        
+        // Messaging elements
+        const messagingToggle = document.getElementById('messaging-toggle');
+        const messagingWindow = document.getElementById('messaging-window');
+        const closeMessaging = document.getElementById('close-messaging');
+        const messagingBody = document.getElementById('messaging-body');
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-button');
+
+        // Navigation Functionality
+        function navigateToPage(pageId) {
+            // Hide all pages
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(`${pageId}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update active nav item
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === pageId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('open');
+            }
+        }
+
+        // Sidebar Toggle Functionality
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // Three-dot menu functionality
+        threeDotButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            dropdownMenu.classList.remove('active');
+        });
+
+        // Messages option in dropdown
+        messagesOption.addEventListener('click', () => {
+            messagingWindow.classList.add('active');
+            dropdownMenu.classList.remove('active');
+        });
+
+        // Navigation event listeners
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = item.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // Class cards navigation
+        document.querySelectorAll('.class-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const pageId = card.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // Program cards navigation
+        document.querySelectorAll('.program-card, .program-button').forEach(element => {
+            element.addEventListener('click', () => {
+                const pageId = element.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // View all links navigation
+        document.querySelectorAll('.view-all').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        // Generate Video Cards
+        function generateVideoCards() {
+            videoGrid.innerHTML = '';
+            
+            videoData.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                
+                videoCard.innerHTML = `
+                    <div class="thumbnail-container">
+                        <img src="${video.thumbnailURL}" alt="${video.videoTitle}" class="thumbnail">
+                        <div class="video-duration">${video.duration}</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">
+                            <span class="material-icons">person</span>
+                        </div>
+                        <div class="video-details">
+                            <h3 class="video-title">${video.videoTitle}</h3>
+                            <p class="video-channel">${video.channelName}</p>
+                            <div class="video-meta">
+                                <span>${video.views} views</span>
+                                <span>•</span>
+                                <span>${video.uploadTime}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                videoGrid.appendChild(videoCard);
+            });
+        }
+
+        // Active State for Chips
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                // Remove active class from all chips
+                chips.forEach(c => {
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked chip
+                chip.classList.add('active');
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchButton = document.querySelector('.search-button');
+        
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                alert(`Searching for: "${query}". This would show search results.`);
+            }
+        }
+        
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Voice Search Functionality
+        const voiceSearchButton = document.querySelector('.voice-search');
+        voiceSearchButton.addEventListener('click', () => {
+            alert('Voice search activated. This would open the voice recognition interface.');
+        });
+
+        // Messaging Functionality
+        messagingToggle.addEventListener('click', () => {
+            messagingWindow.classList.toggle('active');
+        });
+
+        closeMessaging.addEventListener('click', () => {
+            messagingWindow.classList.remove('active');
+        });
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message) {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message sent';
+                messageElement.textContent = message;
+                messagingBody.appendChild(messageElement);
+                
+                // Clear input
+                messageInput.value = '';
+                
+                // Auto scroll to bottom
+                messagingBody.scrollTop = messagingBody.scrollHeight;
+                
+                // Simulate reply after a short delay
+                setTimeout(() => {
+                    const replies = [
+                        "Thanks for your message!",
+                        "How can I assist you further?",
+                        "Is there anything specific you'd like to know about our courses?",
+                        "I'd be happy to help you with that!",
+                        "Let me know if you have any other questions."
+                    ];
+                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                    
+                    const replyElement = document.createElement('div');
+                    replyElement.className = 'message received';
+                    replyElement.textContent = randomReply;
+                    messagingBody.appendChild(replyElement);
+                    
+                    // Auto scroll to bottom
+                    messagingBody.scrollTop = messagingBody.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            generateVideoCards();
+            
+            // Mobile sidebar handling
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add('collapsed');
+                
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('open');
+                });
+                
+                // Close sidebar when clicking outside on mobile
+                document.addEventListener('click', (e) => {
+                    if (!sidebar.contains(e.target) && !menuToggle.contains(e.target) && sidebar.classList.contains('open')) {
+                        sidebar.classList.remove('open');
+                    }
+                });
+            }
+        });
+
+        // Handle window resize for responsive behavior
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
